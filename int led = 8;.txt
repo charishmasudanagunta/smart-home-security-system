@@ -1,0 +1,28 @@
+int led = 8;
+int buzzer = 10;
+int pir = 7;
+
+void setup() {
+  pinMode(led, OUTPUT);
+  pinMode(buzzer, OUTPUT);
+  pinMode(pir, INPUT);
+  Serial.begin(9600);
+}
+
+void loop() {
+
+  int motion = digitalRead(pir);
+
+  if (motion == HIGH) {
+    digitalWrite(led, HIGH);
+    digitalWrite(buzzer, HIGH);
+    Serial.println("Motion Detected - ALERT");
+  }
+  else {
+    digitalWrite(led, LOW);
+    digitalWrite(buzzer, LOW);
+    Serial.println("No Motion");
+  }
+
+  delay(500);
+}
